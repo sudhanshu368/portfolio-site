@@ -1,6 +1,7 @@
 # Complete Google SEO & Client Acquisition Implementation Report
 
 **Portfolio:** Sudhanshu Shekhar — SOFTWARE ENGINEER  
+**Canonical Domain:** `https://sudhanshu.jyovaner.in` (`https://sudhanshu.jyovaner.in/sitemap.xml`)  
 **Base Location:** Bengaluru, Karnataka, India (Home Region: Muzaffarpur, Bihar, India)  
 **Education:** B.Tech in Computer Science Engineering — Amritsar Group of Colleges (AGC)  
 **Direct Contact:** `+91 8228958397` · `sudhanshushekhar692004@gmail.com` · GitHub: `https://github.com/sudhanshu368`
@@ -76,8 +77,8 @@ Implemented in `src/lib/seo.ts`:
   - `/insights/`: `BreadcrumbList`, `Blog`
   - `/insights/[slug]/`: `TechArticle`, `BreadcrumbList`
   - `/projects/[slug]/`: `SoftwareApplication` (or `VideoGame` for `liquid-sort`), `BreadcrumbList`
-- `src/app/robots.ts`: Allows `/` and sets `disallow: "/api/"`, referencing canonical `sitemap.xml`.
-- `src/app/sitemap.ts`: Exports **38** canonical indexable routes (`/` + `/services/` + `/hire-me/` + `/insights/` + 12 services + 14 projects + 8 insights).
+- `src/app/robots.ts`: Allows `/` and sets `disallow: "/api/"`, referencing `https://sudhanshu.jyovaner.in/sitemap.xml`.
+- `src/app/sitemap.ts`: Exports **38** canonical indexable routes under `https://sudhanshu.jyovaner.in` (`/` + `/services/` + `/hire-me/` + `/insights/` + 12 services + 14 projects + 8 insights).
 
 ---
 
@@ -119,7 +120,7 @@ Verified with Chrome/Playwright browser runner against the rebuilt `next start` 
 
 ## 8. Deployment & Post-Deploy Checklist
 
-1. Configure `NEXT_PUBLIC_SITE_URL` in production hosting (for example Vercel) so `canonical`, `robots.txt`, `sitemap.xml`, and JSON-LD `Person @id` URLs resolve to your primary custom domain.
+1. `src/lib/seo.ts` defaults to `https://sudhanshu.jyovaner.in` (unless overridden via `NEXT_PUBLIC_SITE_URL` or `GITHUB_PAGES=true`), so `canonical`, `robots.txt`, `sitemap.xml`, and JSON-LD `Person @id` URLs resolve cleanly to `https://sudhanshu.jyovaner.in` without relying on `.vercel.app` preview URLs.
 2. Keep `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` configured exclusively in server environment variables; verify your custom sending domain in Resend so client confirmation emails can send reliably (`confirmationSent: true`).
 3. Optionally set `NEXT_PUBLIC_GA_MEASUREMENT_ID` if you wish to activate GA4 event collection.
-4. Submit `sitemap.xml` in Google Search Console once the production custom domain is live.
+4. Submit `https://sudhanshu.jyovaner.in/sitemap.xml` in Google Search Console.

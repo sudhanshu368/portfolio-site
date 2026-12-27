@@ -3,7 +3,8 @@ import { BRAND_IDENTITY } from "./design-system";
 import type { FeaturedProject } from "./projects-data";
 import type { ServiceOffering } from "./services-data";
 
-const DEFAULT_FALLBACK_ORIGIN = "https://sudhanshu368.github.io/portfolio-site";
+const PRIMARY_SITE_ORIGIN = "https://sudhanshu.jyovaner.in";
+const GITHUB_PAGES_ORIGIN = "https://sudhanshu368.github.io/portfolio-site";
 
 export function getSiteOrigin(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -11,12 +12,11 @@ export function getSiteOrigin(): string {
     return configured.replace(/\/+$/, "");
   }
 
-  const vercelUrl = process.env.VERCEL_URL?.trim();
-  if (vercelUrl) {
-    return `https://${vercelUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  if (process.env.GITHUB_PAGES === "true") {
+    return GITHUB_PAGES_ORIGIN;
   }
 
-  return DEFAULT_FALLBACK_ORIGIN;
+  return PRIMARY_SITE_ORIGIN;
 }
 
 export function getMetadataBase(): URL {
