@@ -4,6 +4,7 @@ import { BRAND_IDENTITY } from "@/lib/design-system";
 import {
   getCanonicalUrl,
   getPersonJsonLd,
+  getProfilePageJsonLd,
   getWebSiteJsonLd,
 } from "@/lib/seo";
 import { HeroSection } from "@/components/hero/HeroSection";
@@ -18,8 +19,20 @@ import { DeliverySection } from "@/components/delivery/DeliverySection";
 import { ContactSection } from "@/components/contact/ContactSection";
 
 export const metadata: Metadata = {
-  title: `${BRAND_IDENTITY.name} — ${BRAND_IDENTITY.title}`,
-  description: `${BRAND_IDENTITY.supportingTagline} ${BRAND_IDENTITY.positioning}`,
+  title: `${BRAND_IDENTITY.name} — ${BRAND_IDENTITY.title} | Bengaluru & India`,
+  description:
+    "Sudhanshu Shekhar — Software Engineer in Bengaluru, Karnataka (from Muzaffarpur, Bihar). Worked across 30+ software projects including mobile apps, web platforms, e-commerce, custom ERP/CRM systems, AI automation, and games. Hire or start a project enquiry.",
+  keywords: [
+    "Sudhanshu Shekhar",
+    "Sudhanshu Shekhar Software Engineer",
+    "Sudhanshu Shekhar Portfolio",
+    "Software Engineer Bengaluru",
+    "Software Engineer Bihar",
+    "Hire Freelance Software Engineer India",
+    "Mobile App Development India",
+    "Custom Software Development",
+    "Er. Sudhanshu Shekhar",
+  ],
   alternates: {
     canonical: getCanonicalUrl("/"),
   },
@@ -28,13 +41,14 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const personJsonLd = getPersonJsonLd();
   const websiteJsonLd = getWebSiteJsonLd();
+  const profileJsonLd = getProfilePageJsonLd();
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([personJsonLd, websiteJsonLd]),
+          __html: JSON.stringify([personJsonLd, websiteJsonLd, profileJsonLd]),
         }}
       />
       <HeroSection />

@@ -284,11 +284,11 @@ function HeroSculptureGroup({
     const t = reducedMotion ? 0 : state.clock.getElapsedTime();
     const scrollWorldY = scrollProgress * viewport.height;
 
-    const baseX = isMobile ? 0 : viewport.width * 0.215;
-    const baseY = isMobile ? viewport.height * 0.235 : 0.04;
+    const baseX = isMobile ? 0 : viewport.width * 0.225;
+    const baseY = isMobile ? viewport.height * 0.235 : 0.03;
     const targetScale = isMobile
-      ? Math.min(0.56, Math.max(0.42, viewport.width * 0.13))
-      : Math.min(1.06, Math.max(0.78, viewport.width * 0.095));
+      ? Math.min(0.55, Math.max(0.42, viewport.width * 0.13))
+      : Math.min(0.88, Math.max(0.7, viewport.width * 0.08));
 
     rootRef.current.position.set(baseX, baseY + scrollWorldY, 0);
     rootRef.current.scale.setScalar(targetScale);
@@ -379,7 +379,7 @@ function HeroSculptureGroup({
           </mesh>
 
           <mesh ref={outerRingRef} rotation={[Math.PI * 0.36, 0.2, 0]}>
-            <torusGeometry args={[1.9, 0.013, 14, 110]} />
+            <torusGeometry args={[1.74, 0.012, 14, 110]} />
             <meshStandardMaterial
               color={ringColor}
               metalness={0.94}
@@ -389,7 +389,7 @@ function HeroSculptureGroup({
           </mesh>
 
           <mesh ref={midRingRef} rotation={[-Math.PI * 0.28, 0.4, 0]}>
-            <torusGeometry args={[1.62, 0.011, 14, 96]} />
+            <torusGeometry args={[1.48, 0.01, 14, 96]} />
             <meshStandardMaterial
               color={accentColor}
               emissive={accentColor}
@@ -400,7 +400,7 @@ function HeroSculptureGroup({
           </mesh>
 
           <mesh ref={innerRingRef} rotation={[Math.PI * 0.18, -0.5, 0.3]}>
-            <torusGeometry args={[1.34, 0.008, 12, 84]} />
+            <torusGeometry args={[1.22, 0.008, 12, 84]} />
             <meshStandardMaterial
               color={ringColor}
               metalness={0.92}
@@ -573,6 +573,18 @@ export function GlobalCinematicEnvironment() {
 
       if (pathname?.startsWith("/projects")) {
         setMoodId("case-study");
+        return;
+      }
+      if (pathname?.startsWith("/services")) {
+        setMoodId("capabilities");
+        return;
+      }
+      if (pathname?.startsWith("/hire-me")) {
+        setMoodId("contact");
+        return;
+      }
+      if (pathname?.startsWith("/insights")) {
+        setMoodId("philosophy");
         return;
       }
 

@@ -13,11 +13,9 @@ import {
   MapPin,
   Terminal,
 } from "lucide-react";
-import {
-  BRAND_IDENTITY,
-  FLOATING_TECH_NODES,
-  MOTION_PRINCIPLES,
-} from "@/lib/design-system";
+import Link from "next/link";
+import { BRAND_IDENTITY, FLOATING_TECH_NODES, MOTION_PRINCIPLES } from "@/lib/design-system";
+import { trackPortfolioEvent } from "@/lib/analytics";
 import { withBasePath } from "@/lib/assets";
 import { KineticText, LightSweepBadge } from "@/components/typography/KineticText";
 import { CinematicButton } from "@/components/ui/CinematicButton";
@@ -31,12 +29,12 @@ const HERO_DISCIPLINES = [
 ] as const;
 
 const DESKTOP_ORBIT_POSITIONS = [
-  "left-2 top-[12%] xl:left-4",
-  "right-2 top-[16%] xl:right-4",
-  "left-0 top-[46%] xl:-left-2",
-  "right-0 top-[50%] xl:right-2",
-  "left-6 bottom-[16%] xl:left-8",
-  "right-6 bottom-[14%] xl:right-8",
+  "left-0 top-[2%] xl:left-2",
+  "right-0 top-[5%] xl:right-2",
+  "-left-12 top-[44%] xl:-left-16",
+  "-right-6 top-[45%] xl:-right-8",
+  "left-2 bottom-[4%] xl:left-4",
+  "right-2 bottom-[6%] xl:right-4",
 ] as const;
 
 function StaticChromeSFallback() {
@@ -104,6 +102,7 @@ export function HeroSection() {
   };
 
   const handleDownloadResume = () => {
+    trackPortfolioEvent("resume_download", { source: "hero" });
     setResumeDownloaded(true);
     window.setTimeout(() => setResumeDownloaded(false), 2600);
   };
@@ -167,26 +166,27 @@ export function HeroSection() {
               </span>
             </LightSweepBadge>
 
-            {/* Monumental Character-Masked Name */}
-            <div className="w-full space-y-1">
+            {/* Monumental Character-Masked Name (Single semantic H1) */}
+            <h1 className="w-full space-y-1">
               <KineticText
-                as="h1"
+                as="span"
                 text={BRAND_IDENTITY.firstName}
                 mode="chars"
                 delay={0.12}
                 lightSweep
                 chromeGradient
-                className="font-display text-[length:var(--text-hero-name)] font-extrabold leading-[0.94] tracking-[-0.025em]"
+                className="font-display block text-[length:var(--text-hero-name)] font-extrabold leading-[0.94] tracking-[-0.025em]"
               />
               <KineticText
-                as="div"
+                as="span"
                 text={BRAND_IDENTITY.lastName}
                 mode="chars"
                 delay={0.28}
                 chromeGradient
-                className="font-display text-[length:var(--text-hero-name)] font-extrabold leading-[0.94] tracking-[-0.025em]"
+                className="font-display block text-[length:var(--text-hero-name)] font-extrabold leading-[0.94] tracking-[-0.025em]"
               />
-            </div>
+              <span className="sr-only"> — Software Engineer (Bengaluru &amp; Bihar, India)</span>
+            </h1>
 
             {/* Main Tagline */}
             <div className="mt-5 w-full sm:mt-6">
@@ -257,6 +257,32 @@ export function HeroSection() {
                 )}
               </CinematicButton>
             </motion.div>
+
+            {/* Quick Navigation Links for Services & Freelance Enquiries */}
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+              <Link
+                href="/services"
+                className="font-mono-tech inline-flex items-center gap-1.5 uppercase tracking-[0.16em] text-[var(--accent-ink)] transition-opacity hover:opacity-80"
+              >
+                <span>Engineering Services</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/hire-me"
+                onClick={() => trackPortfolioEvent("hire_me_click", { source: "hero_sublink" })}
+                className="font-mono-tech inline-flex items-center gap-1.5 uppercase tracking-[0.16em] text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+              >
+                <span>Hire / Start a Project</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent-ink)]" />
+              </Link>
+              <Link
+                href="/insights"
+                className="font-mono-tech inline-flex items-center gap-1.5 uppercase tracking-[0.16em] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink-primary)]"
+              >
+                <span>Technical Insights</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
 
             {/* Architectural Personal Identity Dossier */}
             <motion.div

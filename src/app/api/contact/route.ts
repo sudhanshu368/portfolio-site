@@ -8,7 +8,9 @@ const ALLOWED_ENQUIRY_TYPES = new Set([
   "Custom Software Development",
   "Game Development",
   "AI Automation",
+  "Software Consultation",
   "Existing App / Software Query",
+  "Job / Recruitment Enquiry",
   "Other",
 ]);
 
@@ -60,17 +62,26 @@ async function sendResendEmail(
     text: string;
   }
 ) {
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-    cache: "no-store",
-  });
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+      cache: "no-store",
+    });
 
-  if (!response.ok) {
+    if (response.ok) {
+      return response.json();
+    }
+
+    if ((response.status === 429 || response.status >= 500) && attempt === 0) {
+      await new Promise((r) => setTimeout(r, 700));
+      continue;
+    }
+
     let providerMessage = "";
     try {
       const errBody = (await response.json()) as { message?: string };
@@ -82,8 +93,6 @@ async function sendResendEmail(
       `Resend HTTP ${response.status}${providerMessage ? `: ${providerMessage}` : ""}`
     );
   }
-
-  return response.json();
 }
 
 export async function POST(request: Request) {

@@ -14,6 +14,7 @@ import { CustomCursor } from "@/components/motion/CustomCursor";
 import { GlobalCinematicEnvironment } from "@/components/environment/GlobalCinematicEnvironment";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/navigation/Footer";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -119,6 +120,7 @@ export default function RootLayout({
       <body className="min-h-dvh antialiased selection:bg-[var(--accent-primary)] selection:text-[#050703]">
         <ThemeProvider>
           <MotionProvider>
+          <GoogleAnalytics />
             <ScrollProgressIndicator />
             <CustomCursor />
             <GlobalCinematicEnvironment />

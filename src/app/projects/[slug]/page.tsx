@@ -5,6 +5,7 @@ import { FEATURED_PROJECTS, getProjectBySlug } from "@/lib/projects-data";
 import { BRAND_IDENTITY } from "@/lib/design-system";
 import {
   getAssetAbsoluteUrl,
+  getBreadcrumbJsonLd,
   getCanonicalUrl,
   getProjectJsonLd,
 } from "@/lib/seo";
@@ -78,12 +79,19 @@ export default async function ProjectCaseStudyPage({
   }
 
   const projectJsonLd = getProjectJsonLd(project);
+  const breadcrumbJsonLd = getBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Projects", path: "/#projects" },
+    { name: project.name, path: `/projects/${project.slug}` },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([projectJsonLd, breadcrumbJsonLd]),
+        }}
       />
       <CaseStudyExperience project={project} />
     </>

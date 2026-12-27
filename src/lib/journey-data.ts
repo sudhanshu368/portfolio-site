@@ -44,8 +44,6 @@ export interface CertificationRecord {
   title: string;
   issuer: string;
   detail: string;
-  hasAssetPlaceholder: boolean;
-  assetNote: string;
 }
 
 export const CAREER_JOURNEY_COPY = {
@@ -302,20 +300,16 @@ export const CERTIFICATIONS_AND_ACHIEVEMENTS: CertificationRecord[] = [
     issuer: "Udemy",
     detail:
       "Structured training covering Kotlin fundamentals, Android UI architecture, and mobile app implementation.",
-    hasAssetPlaceholder: true,
-    assetNote: "Certificate PDF / Image Asset Placeholder — Upload Verified File",
   },
   {
     id: "udemy-java",
     index: "02",
     year: "2024",
     kind: "Certification",
-    title: "Java Full Stack Development (Beginner to Advanced)",
+    title: "Learn Java Programming",
     issuer: "Udemy",
     detail:
-      "Comprehensive Java full-stack coursework spanning core Java programming and application architecture.",
-    hasAssetPlaceholder: true,
-    assetNote: "Certificate PDF / Image Asset Placeholder — Upload Verified File",
+      "Comprehensive Java coursework spanning core Java programming, OOP design, and application fundamentals.",
   },
   {
     id: "leetcode-100",
@@ -325,9 +319,7 @@ export const CERTIFICATIONS_AND_ACHIEVEMENTS: CertificationRecord[] = [
     title: "100 Days Badge",
     issuer: "LeetCode",
     detail:
-      "Achieved the 100 Days of Code challenge on LeetCode through consistent daily algorithmic problem solving.",
-    hasAssetPlaceholder: true,
-    assetNote: "Achievement Badge Asset Placeholder — Optional Upload",
+      "Achieved the 100 Days Coding Challenge on LeetCode through consistent daily algorithmic problem solving.",
   },
   {
     id: "leetcode-dcc",
@@ -338,7 +330,5 @@ export const CERTIFICATIONS_AND_ACHIEVEMENTS: CertificationRecord[] = [
     issuer: "LeetCode",
     detail:
       "Completed consecutive Daily Coding Challenges (DCC) across March 2025 and April 2025 on LeetCode.",
-    hasAssetPlaceholder: true,
-    assetNote: "Achievement Badge Asset Placeholder — Optional Upload",
   },
 ];

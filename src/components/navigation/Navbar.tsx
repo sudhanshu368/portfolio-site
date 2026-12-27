@@ -6,22 +6,33 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Download, Menu, Moon, Sun, X } from "lucide-react";
 import { BRAND_IDENTITY, MOTION_PRINCIPLES, NAV_ITEMS } from "@/lib/design-system";
+import { trackPortfolioEvent } from "@/lib/analytics";
 import { withBasePath } from "@/lib/assets";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
 export function Navbar() {
   const { theme, toggleTheme, mounted } = useTheme();
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
   const router = useRouter();
-  const isCaseStudyRoute = pathname?.startsWith("/projects") ?? false;
+  const isHomeRoute = pathname === "/";
 
-  const [activeId, setActiveId] = useState<string>("hero");
+  const routeActiveId = pathname.startsWith("/services")
+    ? "services"
+    : pathname.startsWith("/insights")
+      ? "insights"
+      : pathname.startsWith("/hire-me")
+        ? "hire-me"
+        : pathname.startsWith("/projects")
+          ? "projects"
+          : null;
+
+  const [activeId, setActiveId] = useState<string>(routeActiveId ?? "hero");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    if (isCaseStudyRoute) {
-      setActiveId("projects");
+    if (!isHomeRoute) {
+      setActiveId(routeActiveId ?? "hero");
       const onScroll = () => setScrolled(window.scrollY > 28);
       onScroll();
       window.addEventListener("scroll", onScroll, { passive: true });
@@ -31,9 +42,9 @@ export function Navbar() {
     const onScroll = () => {
       setScrolled(window.scrollY > 28);
 
-      const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-        Boolean
-      ) as HTMLElement[];
+      const sections = NAV_ITEMS.filter((item) => item.kind === "section")
+        .map((item) => document.getElementById(item.id))
+        .filter(Boolean) as HTMLElement[];
 
       let current = "hero";
       const offset = window.innerHeight * 0.35;
@@ -49,7 +60,7 @@ export function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [isCaseStudyRoute]);
+  }, [isHomeRoute, routeActiveId]);
 
   useEffect(() => {
     if (!mobileOpen) {
@@ -70,21 +81,40 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
-  const handleNavClick = (href: string, id: string) => {
-    setActiveId(id);
+  const handleNavClick = (
+    item: (typeof NAV_ITEMS)[number],
+    event?: React.MouseEvent<HTMLAnchorElement>
+  ) => {
     setMobileOpen(false);
-
-    if (isCaseStudyRoute) {
-      router.push(`/${href}`);
+    if (item.kind === "route") {
+      setActiveId(item.id);
+      if (item.id === "hire-me") {
+        trackPortfolioEvent("hire_me_click", { source: "navbar" });
+      }
+      if (event) {
+        event.preventDefault();
+      }
+      router.push(item.href);
       return;
     }
 
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
-      window.location.hash = href;
+    setActiveId(item.id);
+    if (event) {
+      event.preventDefault();
     }
+
+    const target = document.getElementById(item.id);
+    if (isHomeRoute && target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    if (item.id === "contact" && target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    router.push(`/${item.href}`);
   };
 
   const resumeHref = withBasePath(BRAND_IDENTITY.resumePath);
@@ -104,12 +134,13 @@ export function Navbar() {
             <Link
               href="/#hero"
               onClick={(e) => {
-                if (!isCaseStudyRoute) {
+                if (isHomeRoute) {
                   e.preventDefault();
-                  handleNavClick("#hero", "hero");
-                } else {
-                  setMobileOpen(false);
+                  const heroTarget = document.getElementById("hero");
+                  heroTarget?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  setActiveId("hero");
                 }
+                setMobileOpen(false);
               }}
               className="group flex min-w-0 items-center gap-2.5 focus:outline-none lg:shrink-0"
             >
@@ -154,14 +185,13 @@ export function Navbar() {
             <div className="hidden items-center gap-0.5 lg:flex xl:gap-1">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeId === item.id;
+                const resolvedHref =
+                  item.kind === "route" ? item.href : isHomeRoute ? item.href : `/${item.href}`;
                 return (
-                  <a
+                  <Link
                     key={item.id}
-                    href={isCaseStudyRoute ? `/${item.href}` : item.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(item.href, item.id);
-                    }}
+                    href={resolvedHref}
+                    onClick={(e) => handleNavClick(item, e)}
                     className={`relative whitespace-nowrap rounded-full px-1.5 py-2 text-[0.58rem] font-medium tracking-[0.05em] uppercase transition-colors duration-200 xl:px-2.5 xl:text-[0.66rem] xl:tracking-[0.08em] 2xl:px-3 2xl:text-xs 2xl:tracking-[0.11em] ${
                       isActive
                         ? "text-[var(--ink-primary)]"
@@ -179,7 +209,7 @@ export function Navbar() {
                       {item.index}
                     </span>
                     {item.label}
-                  </a>
+                  </Link>
                 );
               })}
             </div>
@@ -293,10 +323,12 @@ export function Navbar() {
               <div className="mt-2 flex flex-col gap-2">
                 {NAV_ITEMS.map((item, idx) => {
                   const isActive = activeId === item.id;
+                  const resolvedHref =
+                    item.kind === "route" ? item.href : isHomeRoute ? item.href : `/${item.href}`;
                   return (
                     <motion.a
                       key={item.id}
-                      href={isCaseStudyRoute ? `/${item.href}` : item.href}
+                      href={resolvedHref}
                       initial={{ opacity: 0, x: -18 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{
@@ -304,10 +336,7 @@ export function Navbar() {
                         duration: 0.4,
                         ease: MOTION_PRINCIPLES.easeCinematic,
                       }}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNavClick(item.href, item.id);
-                      }}
+                      onClick={(e) => handleNavClick(item, e)}
                       className={`flex items-baseline justify-between rounded-2xl border px-4 py-3.5 transition-colors ${
                         isActive
                           ? "border-[var(--border-accent)] bg-[var(--accent-soft)]"

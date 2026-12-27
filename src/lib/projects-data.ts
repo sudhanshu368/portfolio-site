@@ -506,25 +506,25 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     projectType: "Mobile Application",
     categoryLabel: "FOOD DELIVERY // MOBILE APPLICATION",
     year: "2026",
-    platform: "Mobile Application [Editable Platform Details]",
-    status: "Portfolio Showcase",
+    platform: "Mobile Application",
+    status: "Product Showcase",
     purpose:
-      "Provide a clean, responsive food discovery, menu customization, and doorstep delivery tracking workflow tailored for hungry mobile shoppers.",
-    involvement: "Mobile App Engineer [Editable Role Scope Placeholder]",
+      "Provide a clean, responsive food discovery, menu customization, and doorstep delivery tracking workflow tailored for mobile ordering.",
+    involvement: "Mobile Application Engineer",
     shortDescription:
-      "A food delivery application concept focused on restaurant discovery, categorized menus, cart flow, and order dispatch status visibility.",
+      "A food delivery application focused on restaurant discovery, categorized menus, cart flow, and order dispatch status visibility.",
     problemStatement:
       "Customers ordering local meals need intuitive dish filtering, transparent customization choices, and reliable order progress feedback without cluttered interfaces.",
     solutionSummary:
       "Designed as a streamlined food ordering workflow covering category browsing, restaurant menu selection, cart review, and order lifecycle status cues.",
     contribution:
-      "Contributed to mobile interface engineering and food-ordering flow implementation. [Editable Contribution Placeholder — update with specific repositories or release milestones when ready.]",
+      "Contributed to mobile interface engineering and consumer food-ordering workflow screens.",
     outcome:
-      "Represented in the portfolio archive as part of multi-project mobile product delivery experience across food-tech workflows.",
+      "Represented in the portfolio archive as part of multi-project mobile product engineering experience across food-tech workflows.",
     technologies: ["Mobile UI", "Cart & Checkout Flow", "Order Tracking UX"],
     architectureStack: {
-      frontend: ["Cross-Platform Mobile Client [Editable Stack Placeholder]"],
-      integrations: ["Menu Catalog & Dispatch Workflow [Editable Placeholder]"],
+      frontend: ["Cross-Platform Mobile Client"],
+      integrations: ["Menu Catalog & Dispatch Workflow"],
     },
     architectureDiagram: {
       classification: "Conceptual System Flow",
@@ -713,25 +713,25 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     projectType: "Mobile Application",
     categoryLabel: "CAREER PLATFORM // MOBILE APPLICATION",
     year: "2026",
-    platform: "Mobile / Web Job Portal [Editable Platform Details]",
-    status: "Portfolio Showcase",
+    platform: "Mobile & Web Job Application Platform",
+    status: "Product Showcase",
     purpose:
       "Help candidates discover verified job opportunities, organize application profiles, and track application status in one accessible platform.",
-    involvement: "Application Engineer [Editable Role Scope Placeholder]",
+    involvement: "Application Engineer",
     shortDescription:
-      "A job search and application platform presentation centered around role discovery, candidate profile preparation, recruitment filters, and application tracking.",
+      "A job search and application platform structured around role discovery, candidate profile preparation, recruitment filters, and application tracking.",
     problemStatement:
       "Job seekers often navigate fragmented listings and multi-step forms without clear visibility into saved opportunities or application stages.",
     solutionSummary:
       "Employment Rojgar unifies role search filters, structured candidate profiles, saved job bookmarks, and straightforward application submission workflows.",
     contribution:
-      "Contributed to search filtering UI, candidate profile forms, and application workflow views. [Editable Contribution Placeholder.]",
+      "Contributed to search filtering UI, candidate profile forms, and application workflow views.",
     outcome:
       "Demonstrates practical experience designing employment and recruitment application interfaces.",
     technologies: ["Recruitment Search UI", "Profile Workflows", "Application Tracking"],
     architectureStack: {
-      frontend: ["Candidate Search & Profile UI [Editable Stack Placeholder]"],
-      backend: ["Listings & Application Records [Editable Placeholder]"],
+      frontend: ["Candidate Search & Profile UI"],
+      backend: ["Listings & Application Records"],
     },
     architectureDiagram: {
       classification: "Conceptual System Flow",
@@ -782,19 +782,19 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     projectType: "Mobile Application",
     categoryLabel: "JEWELLERY & MEDICINE BOOKING // DUAL-SERVICE APP",
     year: "2026",
-    platform: "Mobile Application [Editable Platform Details]",
-    status: "Portfolio Showcase",
+    platform: "Mobile Application",
+    status: "Product Showcase",
     purpose:
       "Provide dedicated, clearly separated mobile experiences for BOTH fine jewellery shopping and healthcare medicine booking inside one dual-service application.",
-    involvement: "Mobile Application Engineer [Editable Role Scope Placeholder]",
+    involvement: "Mobile Application Engineer",
     shortDescription:
-      "A dual-category application cleanly unifying two distinct customer journeys: fine jewellery browsing & purchasing on one side, and pharmacy/medicine booking workflows on the other.",
+      "A dual-category application cleanly unifying two distinct customer journeys: fine jewellery browsing & purchasing alongside structured pharmacy medicine booking workflows.",
     problemStatement:
       "Combining luxury jewellery shopping with health/medicine booking in a single ecosystem requires crisp service separation so neither luxury merchandising nor clinical utility confuses the user.",
     solutionSummary:
       "Aruzcon preserves distinct visual contexts and workflows for both verticals—curated product showcases for jewellery collections alongside organized pharmacy cataloging and medicine booking slots.",
     contribution:
-      "Worked on dual-vertical UI flows keeping jewellery shopping modules and medicine booking journeys clearly structured. [Editable Contribution Placeholder.]",
+      "Worked on dual-vertical UI flows keeping jewellery shopping modules and medicine booking journeys clearly structured.",
     outcome:
       "Showcases architectural versatility handling contrasting consumer commerce and healthcare booking experiences within one app.",
     technologies: [
@@ -803,8 +803,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Medicine Booking Flow",
     ],
     architectureStack: {
-      frontend: ["Segmented Multi-Service Client [Editable Stack Placeholder]"],
-      backend: ["Catalog & Booking State [Editable Placeholder]"],
+      frontend: ["Segmented Multi-Service Client"],
+      backend: ["Catalog & Booking State"],
     },
     architectureDiagram: {
       classification: "Conceptual System Flow",
@@ -855,11 +855,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     projectType: "Puzzle Game",
     categoryLabel: "2D PUZZLE GAME // GAME DEVELOPMENT",
     year: "2026",
-    platform: "Mobile Game [Editable Engine / Platform Details]",
+    platform: "Mobile Puzzle Game",
     status: "Game Development Project",
     purpose:
       "Deliver an engaging, tactile color-sorting logic game built around fluid pouring animations, tube capacity validation, and progressive level logic.",
-    involvement: "Game & Mobile Developer [Editable Engine Placeholder]",
+    involvement: "Mobile & Game Software Engineer",
     shortDescription:
       "A colorful liquid-sorting puzzle game featuring translucent tubes, layered colored liquids, deterministic pour validation, undo state tracking, and smooth pour feedback.",
     problemStatement:
@@ -867,13 +867,13 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     solutionSummary:
       "Engineered core stack-based sorting logic, valid-pour rules checking top colors and remaining capacity, undo move stacks, and clean liquid fill animation states.",
     contribution:
-      "Built puzzle state rules, stack validation logic, move-history undo mechanics, and tactile tube-pouring interactions. [Editable Engine / Repository Placeholder.]",
+      "Built puzzle state rules, stack validation logic, move-history undo mechanics, and tactile tube-pouring interactions.",
     outcome:
       "Represents hands-on 2D game mechanics and interactive puzzle development within the broader engineering portfolio.",
     technologies: ["Game Mechanics", "Stack Sorting Logic", "2D Animation & Physics"],
     architectureStack: {
-      frontend: ["2D Game Rendering & Touch Interaction [Editable Engine Placeholder]"],
-      backend: ["Level & Move State Stack Logic [Editable Placeholder]"],
+      frontend: ["2D Game Rendering & Touch Interaction"],
+      backend: ["Level & Move State Stack Logic"],
     },
     architectureDiagram: {
       classification: "Conceptual System Flow",

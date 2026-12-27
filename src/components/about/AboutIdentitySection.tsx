@@ -153,17 +153,17 @@ export function AboutIdentitySection() {
         </div>
 
         {/* Editorial Personal Identity Panel & Interactive Portrait */}
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:mt-16 lg:grid-cols-12 lg:items-stretch">
-          {/* Left Column: 3D Tilt Portrait Monolith + Floating 3D Geometric Accent */}
-          <div className="flex flex-col gap-5 lg:col-span-5">
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:mt-16 lg:grid-cols-12 lg:items-start">
+          {/* Left Column: Primary Seated Portrait Monolith */}
+          <div className="lg:col-span-5">
             <CinematicPortraitFrame
               preset={{
-                floatAmplitude: 4.5,
-                floatDuration: 7.4,
+                floatAmplitude: 3.5,
+                floatDuration: 7.6,
                 floatDelay: 0,
-                parallaxOffset: 16,
+                verticalParallaxOffset: 0,
                 revealDelay: 0.04,
-                maxTilt: 4.5,
+                maxTilt: 3.5,
               }}
               cursorMode="inspect"
               className="surface-glass rounded-3xl p-3 sm:p-4"
@@ -181,7 +181,7 @@ export function AboutIdentitySection() {
                   height={1024}
                   decoding="async"
                   style={{ objectPosition: "50% 16%" }}
-                  className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+                  className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                 />
                 <div
                   aria-hidden="true"
@@ -205,35 +205,11 @@ export function AboutIdentitySection() {
                 </div>
               </div>
             </CinematicPortraitFrame>
-
-            {/* Floating 3D Architectural Polyhedron Accent */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ delay: 0.1, duration: 0.7, ease: MOTION_PRINCIPLES.easeCinematic }}
-              className="surface-glass relative flex h-[175px] items-center justify-between overflow-hidden rounded-3xl px-5 sm:h-[205px]"
-            >
-              <div className="relative z-10 max-w-[54%]">
-                <span className="font-mono-tech text-[0.62rem] uppercase tracking-[0.2em] text-[var(--accent-ink)]">
-                  SYSTEMS MINDSET
-                </span>
-                <p className="font-display mt-1.5 text-sm font-bold leading-snug text-[var(--ink-primary)] sm:text-base">
-                  Architecture, craft &amp; real-world execution.
-                </p>
-                <p className="font-mono-tech mt-2 text-[0.62rem] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-                  MOVE POINTER TO INSPECT
-                </p>
-              </div>
-              <div className="h-full w-[48%] shrink-0">
-                <AboutFloating3D theme={activeTheme} />
-              </div>
-            </motion.div>
           </div>
 
-          {/* Right Column: Editorial Visual Identity Composition (Not a basic table) */}
-          <div className="flex flex-col justify-between gap-4 lg:col-span-7">
-            <div className="surface-glass flex flex-1 flex-col justify-between rounded-3xl p-5 sm:p-7">
+          {/* Right Column: Tight Balanced Personal Dossier + Compact 3D Mindset Strip */}
+          <div className="flex flex-col gap-5 lg:col-span-7">
+            <div className="surface-glass flex flex-col rounded-3xl p-5 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-4">
                 <div>
                   <span className="font-mono-tech text-[0.64rem] uppercase tracking-[0.22em] text-[var(--accent-ink)]">
@@ -248,7 +224,7 @@ export function AboutIdentitySection() {
                 </span>
               </div>
 
-              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3.5">
                 {IDENTITY_CARDS.map((card, idx) => {
                   const Icon = card.icon;
                   const isFocused = activeCard === card.index;
@@ -286,11 +262,11 @@ export function AboutIdentitySection() {
                         </span>
                       </div>
 
-                      <p className="font-display mt-2.5 text-base font-bold tracking-[-0.01em] text-[var(--ink-primary)] sm:text-[1.06rem]">
+                      <p className="font-display mt-2 text-base font-bold tracking-[-0.01em] text-[var(--ink-primary)] sm:text-[1.04rem]">
                         {card.value}
                       </p>
 
-                      <p className="mt-1 text-xs text-[var(--ink-secondary)]">
+                      <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
                         {card.sub}
                       </p>
                     </motion.button>
@@ -299,7 +275,7 @@ export function AboutIdentitySection() {
               </div>
 
               {/* Architectural Footer Note */}
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
                 <p className="text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-[0.82rem]">
                   Focused on end-to-end engineering clarity—bridging product design,
                   architecture, and production reliability.
@@ -309,6 +285,30 @@ export function AboutIdentitySection() {
                 </span>
               </div>
             </div>
+
+            {/* Compact 3D Systems Mindset Card paired below Dossier for vertical symmetry */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ delay: 0.1, duration: 0.7, ease: MOTION_PRINCIPLES.easeCinematic }}
+              className="surface-glass relative flex h-[165px] items-center justify-between overflow-hidden rounded-3xl px-5 sm:h-[180px] sm:px-7"
+            >
+              <div className="relative z-10 max-w-[58%]">
+                <span className="font-mono-tech text-[0.62rem] uppercase tracking-[0.2em] text-[var(--accent-ink)]">
+                  SYSTEMS MINDSET
+                </span>
+                <p className="font-display mt-1.5 text-sm font-bold leading-snug text-[var(--ink-primary)] sm:text-base lg:text-lg">
+                  Architecture, craft &amp; real-world execution.
+                </p>
+                <p className="font-mono-tech mt-2 text-[0.62rem] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                  MOVE POINTER TO INSPECT
+                </p>
+              </div>
+              <div className="h-full w-[42%] shrink-0">
+                <AboutFloating3D theme={activeTheme} />
+              </div>
+            </motion.div>
           </div>
         </div>
 

@@ -9,17 +9,23 @@ export const BRAND_IDENTITY = {
   dob: "06 September 2004",
   dobShort: "06 SEP 2004",
   location: "Bengaluru, India",
+  locationFull: "Bengaluru, Karnataka, India",
+  homeRegion: "Muzaffarpur, Bihar, India",
   education: "B.Tech Computer Science Engineering",
   educationShort: "B.Tech CSE",
+  college: "Amritsar Group of Colleges (AGC)",
+  collegeLocation: "Amritsar, Punjab, India",
   projectExperienceBadge: "30+ Software Projects",
   positioning:
-    "A Software Engineer with experience working across 30+ software projects, applications and digital products.",
+    "A Software Engineer working across mobile applications, web platforms, e-commerce applications, enterprise software, custom digital products, AI-assisted engineering and game development.",
   aboutStatement:
     "I don't just write code. I engineer digital experiences, solve complex problems and transform ideas into functional software products.",
   mainTagline: "ENGINEERING DIGITAL EXPERIENCES.",
   supportingTagline:
     "I Engineer Scalable, Reliable and Impactful Digital Solutions from Concept to Production.",
   email: "sudhanshushekhar692004@gmail.com",
+  phone: "+91 8228958397",
+  phoneHref: "tel:+918228958397",
   github: "https://github.com/sudhanshu368",
   resumePath: "/Sudhanshu_Shekhar_Resume.pdf",
   portraitPath: "/images/portrait/sudhanshu-profile.webp",
@@ -56,7 +62,27 @@ export const FLOATING_TECH_NODES = [
   { id: "cloud", label: "Cloud Native", domain: "PRODUCTION" },
 ] as const;
 
-export const NAV_ITEMS = [
+export interface NavItem {
+  id: string;
+  index: string;
+  label: string;
+  href: string;
+  kind: "section" | "route";
+}
+
+export const NAV_ITEMS: readonly NavItem[] = [
+  { id: "hero", index: "01", label: "Hero", href: "#hero", kind: "section" },
+  { id: "about", index: "02", label: "About", href: "#about", kind: "section" },
+  { id: "capabilities", index: "03", label: "Capabilities", href: "#capabilities", kind: "section" },
+  { id: "projects", index: "04", label: "Projects", href: "#projects", kind: "section" },
+  { id: "journey", index: "05", label: "Journey", href: "#journey", kind: "section" },
+  { id: "services", index: "06", label: "Services", href: "/services", kind: "route" },
+  { id: "insights", index: "07", label: "Insights", href: "/insights", kind: "route" },
+  { id: "hire-me", index: "08", label: "Hire Me", href: "/hire-me", kind: "route" },
+  { id: "contact", index: "09", label: "Contact", href: "#contact", kind: "section" },
+];
+
+export const SECTION_ANCHOR_ITEMS = [
   { id: "hero", index: "01", label: "Hero", href: "#hero" },
   { id: "about", index: "02", label: "About", href: "#about" },
   { id: "philosophy", index: "03", label: "Philosophy", href: "#philosophy" },

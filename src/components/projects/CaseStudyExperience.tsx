@@ -21,6 +21,8 @@ import {
   type FeaturedProject,
 } from "@/lib/projects-data";
 import { BRAND_IDENTITY, MOTION_PRINCIPLES } from "@/lib/design-system";
+import { getServicesForProject } from "@/lib/services-data";
+import { trackPortfolioEvent } from "@/lib/analytics";
 import { withBasePath } from "@/lib/assets";
 import { KineticText } from "@/components/typography/KineticText";
 import { ArchitectureDiagram } from "@/components/projects/ArchitectureDiagram";
@@ -463,6 +465,58 @@ export function CaseStudyExperience({ project }: CaseStudyExperienceProps) {
                 </Link>
               </DepthTiltCard>
             ))}
+          </div>
+        </section>
+
+        {/* RELEVANT ENGINEERING SERVICES & CLIENT ENQUIRY CTA */}
+        <section className="surface-glass mt-12 rounded-3xl p-6 sm:p-8 lg:mt-16">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <span className="font-mono-tech text-[0.64rem] uppercase tracking-[0.2em] text-[var(--accent-ink)]">
+                BUILDING SOMETHING SIMILAR?
+              </span>
+              <h2 className="font-display mt-2 text-xl font-bold text-[var(--ink-primary)] sm:text-2xl">
+                Explore Related Software Services &amp; Architecture Support
+              </h2>
+              <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
+                Interested in launching a product in a similar domain as {project.name}? Discuss scope,
+                architecture, or implementation directly with {BRAND_IDENTITY.name}.
+              </p>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                {getServicesForProject(project.slug).map((srv) => (
+                  <Link
+                    key={srv.slug}
+                    href={`/services/${srv.slug}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 font-mono-tech text-[0.65rem] text-[var(--ink-primary)] transition-colors hover:border-[var(--border-accent)]"
+                  >
+                    <span>{srv.shortTitle}</span>
+                    <ArrowUpRight className="h-3 w-3 text-[var(--accent-ink)]" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/hire-me#contact"
+                onClick={() =>
+                  trackPortfolioEvent("hire_me_click", {
+                    source: `case_study_${project.slug}`,
+                  })
+                }
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--btn-primary-fg)] shadow-[var(--glow-accent)]"
+              >
+                <span>Start Project Enquiry</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ink-primary)]"
+              >
+                <span>All Services</span>
+              </Link>
+            </div>
           </div>
         </section>
       </div>

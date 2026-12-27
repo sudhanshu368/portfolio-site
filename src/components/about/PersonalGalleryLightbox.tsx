@@ -14,6 +14,7 @@ import { withBasePath } from "@/lib/assets";
 import { MOTION_PRINCIPLES } from "@/lib/design-system";
 import {
   CinematicPortraitFrame,
+  PortraitParallaxMedia,
   type PortraitMotionPreset,
 } from "@/components/about/CinematicPortraitFrame";
 
@@ -39,14 +40,14 @@ export const PERSONAL_GALLERY_PHOTOS: PersonalPhotoItem[] = [
     role: "Primary Profile",
     caption:
       "Sudhanshu Shekhar — Software Engineer portrait in textured cream sweater at workspace.",
-    objectPosition: "50% 18%",
+    objectPosition: "50% 16%",
     motionPreset: {
-      floatAmplitude: 4.5,
-      floatDuration: 7.4,
+      floatAmplitude: 3.5,
+      floatDuration: 7.6,
       floatDelay: 0,
-      parallaxOffset: 16,
+      verticalParallaxOffset: 0,
       revealDelay: 0.04,
-      maxTilt: 4.5,
+      maxTilt: 3.5,
     },
   },
   {
@@ -58,14 +59,15 @@ export const PERSONAL_GALLERY_PHOTOS: PersonalPhotoItem[] = [
     role: "Seated Studio Portrait",
     caption:
       "Focused on end-to-end software architecture, product engineering, and production craft.",
-    objectPosition: "50% 14%",
+    objectPosition: "50% 10%",
     motionPreset: {
-      floatAmplitude: 4,
-      floatDuration: 8.2,
-      floatDelay: 0.6,
-      parallaxOffset: 22,
+      floatAmplitude: 0,
+      floatDuration: 0,
+      floatDelay: 0,
+      verticalParallaxOffset: 0,
+      gentleRevealZoom: true,
       revealDelay: 0.08,
-      maxTilt: 4,
+      maxTilt: 3,
     },
   },
   {
@@ -76,15 +78,15 @@ export const PERSONAL_GALLERY_PHOTOS: PersonalPhotoItem[] = [
     label: "Lakeside Walk at Dusk",
     role: "Outdoor Lifestyle Story",
     caption:
-      "Full-body outdoor evening portrait along Bengaluru lakeside canopy.",
-    objectPosition: "50% 12%",
+      "Full-body outdoor evening portrait along lakeside canopy.",
+    objectPosition: "50% 8%",
     motionPreset: {
-      floatAmplitude: 5,
-      floatDuration: 9.0,
-      floatDelay: 1.1,
-      parallaxOffset: -18,
-      revealDelay: 0.14,
-      maxTilt: 4,
+      floatAmplitude: 0,
+      floatDuration: 0,
+      floatDelay: 0,
+      verticalParallaxOffset: 20,
+      revealDelay: 0.12,
+      maxTilt: 3.5,
     },
   },
   {
@@ -95,15 +97,15 @@ export const PERSONAL_GALLERY_PHOTOS: PersonalPhotoItem[] = [
     label: "Workspace Perspective",
     role: "Portrait Gallery · Close-Up",
     caption:
-      "Evening close-up portrait at personal workstation under warm ambient lighting.",
-    objectPosition: "50% 22%",
+      "Evening close-up portrait at workstation under warm ambient lighting.",
+    objectPosition: "50% 18%",
     motionPreset: {
-      floatAmplitude: 3.5,
-      floatDuration: 6.8,
-      floatDelay: 0.35,
-      parallaxOffset: 12,
-      revealDelay: 0.18,
-      maxTilt: 3.5,
+      floatAmplitude: 0,
+      floatDuration: 0,
+      floatDelay: 0,
+      verticalParallaxOffset: 0,
+      revealDelay: 0.16,
+      maxTilt: 3,
     },
   },
   {
@@ -114,15 +116,16 @@ export const PERSONAL_GALLERY_PHOTOS: PersonalPhotoItem[] = [
     label: "Warm Evening Study",
     role: "Portrait Gallery · Lifestyle",
     caption:
-      "Relaxed seated lifestyle portrait in warm amber indoor illumination.",
-    objectPosition: "50% 16%",
+      "Relaxed seated lifestyle portrait in warm amber indoor lighting.",
+    objectPosition: "50% 14%",
     motionPreset: {
-      floatAmplitude: 4.2,
-      floatDuration: 7.9,
-      floatDelay: 0.9,
-      parallaxOffset: -14,
-      revealDelay: 0.24,
-      maxTilt: 3.5,
+      floatAmplitude: 0,
+      floatDuration: 0,
+      floatDelay: 0,
+      verticalParallaxOffset: 0,
+      horizontalParallaxOffset: 14,
+      revealDelay: 0.2,
+      maxTilt: 3,
     },
   },
 ];
@@ -172,7 +175,7 @@ export function PersonalGalleryLightbox() {
     lightboxIdx !== null ? PERSONAL_GALLERY_PHOTOS[lightboxIdx] : null;
 
   return (
-    <div className="mt-10 lg:mt-14">
+    <div className="mt-12 lg:mt-16">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center gap-2 font-mono-tech text-[0.65rem] uppercase tracking-[0.2em] text-[var(--accent-ink)]">
           <Camera className="h-3.5 w-3.5" />
@@ -188,10 +191,13 @@ export function PersonalGalleryLightbox() {
         </button>
       </div>
 
-      {/* Editorial Asymmetric Composition across Remaining 4 Unique Photographs */}
+      {/* Balanced Asymmetric Editorial Composition:
+          - Outdoor lakeside sits as the larger 5-column centerpiece
+          - Professional portrait takes 3 columns (smooth reveal & gentle zoom)
+          - Close-up (hover zoom) + Lifestyle (horizontal parallax) stack in 4 columns */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-stretch">
-        {/* Striped Shirt Seated Portrait -> Professional Introduction */}
-        <div className="lg:col-span-4">
+        {/* 02 // Striped Shirt Seated Portrait -> Professional Introduction */}
+        <div className="lg:col-span-3">
           <CinematicPortraitFrame
             preset={professionalPhoto.motionPreset}
             cursorMode="inspect"
@@ -203,7 +209,7 @@ export function PersonalGalleryLightbox() {
               aria-label={`Inspect ${professionalPhoto.label} photograph`}
               className="flex h-full w-full flex-col justify-between text-left cursor-pointer"
             >
-              <div className="relative aspect-[3/4.2] w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={withBasePath(professionalPhoto.src)}
@@ -234,8 +240,8 @@ export function PersonalGalleryLightbox() {
           </CinematicPortraitFrame>
         </div>
 
-        {/* Outdoor Full-Body Lakeside Portrait -> Personal Lifestyle / Editorial Story */}
-        <div className="lg:col-span-4">
+        {/* 03 // Outdoor Full-Body Lakeside Portrait -> Larger Centerpiece Editorial Story */}
+        <div className="lg:col-span-5">
           <CinematicPortraitFrame
             preset={outdoorPhoto.motionPreset}
             cursorMode="inspect"
@@ -247,18 +253,22 @@ export function PersonalGalleryLightbox() {
               aria-label={`Inspect ${outdoorPhoto.label} photograph`}
               className="flex h-full w-full flex-col justify-between text-left cursor-pointer"
             >
-              <div className="relative aspect-[3/4.2] w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={withBasePath(outdoorPhoto.src)}
-                  alt={outdoorPhoto.caption}
-                  width={outdoorPhoto.width}
-                  height={outdoorPhoto.height}
-                  loading="lazy"
-                  decoding="async"
-                  style={{ objectPosition: outdoorPhoto.objectPosition }}
-                  className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
-                />
+              <div className="relative aspect-[4/4.35] w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+                <PortraitParallaxMedia
+                  verticalOffset={outdoorPhoto.motionPreset.verticalParallaxOffset}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={withBasePath(outdoorPhoto.src)}
+                    alt={outdoorPhoto.caption}
+                    width={outdoorPhoto.width}
+                    height={outdoorPhoto.height}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ objectPosition: outdoorPhoto.objectPosition }}
+                    className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                  />
+                </PortraitParallaxMedia>
                 <span className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-black/50 text-white backdrop-blur-md transition-transform group-hover:scale-105">
                   <Expand className="h-3.5 w-3.5" />
                 </span>
@@ -267,7 +277,7 @@ export function PersonalGalleryLightbox() {
                 <span className="font-mono-tech block text-[0.58rem] uppercase tracking-[0.16em] text-[var(--accent-ink)]">
                   03 {"//"} {outdoorPhoto.role}
                 </span>
-                <h4 className="font-display mt-0.5 text-base font-bold text-[var(--ink-primary)]">
+                <h4 className="font-display mt-0.5 text-base font-bold text-[var(--ink-primary)] sm:text-lg">
                   {outdoorPhoto.label}
                 </h4>
                 <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
@@ -278,7 +288,7 @@ export function PersonalGalleryLightbox() {
           </CinematicPortraitFrame>
         </div>
 
-        {/* Right Stacked Pair: Black T-shirt Close-Up + Brown Shirt Lifestyle Portrait */}
+        {/* Right Stacked Pair: 04 Close-Up (hover zoom) + 05 Lifestyle (horizontal parallax) */}
         <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-4">
           <GalleryCompactTile
             photo={closeupPhoto}
@@ -409,6 +419,8 @@ function GalleryCompactTile({
   globalIndex: number;
   onOpen: (idx: number) => void;
 }) {
+  const horizOffset = photo.motionPreset.horizontalParallaxOffset ?? 0;
+
   return (
     <div className="flex-1">
       <CinematicPortraitFrame
@@ -423,17 +435,19 @@ function GalleryCompactTile({
           className="flex h-full w-full items-center gap-4 text-left cursor-pointer"
         >
           <div className="relative h-44 w-32 shrink-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] sm:h-48 sm:w-36">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={withBasePath(photo.src)}
-              alt={photo.caption}
-              width={photo.width}
-              height={photo.height}
-              loading="lazy"
-              decoding="async"
-              style={{ objectPosition: photo.objectPosition }}
-              className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
-            />
+            <PortraitParallaxMedia horizontalOffset={horizOffset}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={withBasePath(photo.src)}
+                alt={photo.caption}
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
+                decoding="async"
+                style={{ objectPosition: photo.objectPosition }}
+                className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+              />
+            </PortraitParallaxMedia>
             <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-black/50 text-white backdrop-blur-md">
               <Expand className="h-3 w-3" />
             </span>

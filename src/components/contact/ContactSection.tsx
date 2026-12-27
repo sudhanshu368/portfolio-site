@@ -9,22 +9,26 @@ import {
   Loader2,
   Mail,
   MapPin,
+  Phone,
   Send,
   ShieldCheck,
 } from "lucide-react";
 import { BRAND_IDENTITY, MOTION_PRINCIPLES } from "@/lib/design-system";
+import { trackPortfolioEvent } from "@/lib/analytics";
 import { withBasePath } from "@/lib/assets";
 import { KineticText } from "@/components/typography/KineticText";
 
-const ENQUIRY_CATEGORIES = [
+export const ENQUIRY_CATEGORIES = [
   "Mobile App Development",
   "Website Development",
   "E-commerce Application",
   "ERP / CRM Software",
   "Custom Software Development",
-  "Game Development",
   "AI Automation",
+  "Game Development",
+  "Software Consultation",
   "Existing App / Software Query",
+  "Job / Recruitment Enquiry",
   "Other",
 ] as const;
 
@@ -34,7 +38,7 @@ const ACCEPTED_ENGAGEMENTS = [
   "E-Commerce & Booking Systems",
   "ERP, CRM & Operational Dashboards",
   "Custom Business Workflow Software",
-  "2D / 3D Interactive Game Projects",
+  "AI Automation & 2D/3D Interactive Games",
 ] as const;
 
 const EMAIL_REGEX = /^[^\s@<>()[\]\\,;:\s@"]+@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/;
@@ -67,14 +71,55 @@ type SubmitStatus =
   | { state: "success"; message: string; confirmationSent?: boolean }
   | { state: "error"; message: string };
 
-export function ContactSection() {
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+interface ContactSectionProps {
+  defaultCategory?: string;
+  sectionId?: string;
+  eyebrow?: string;
+  headingText?: string;
+}
+
+function matchEnquiryCategory(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const normalized = raw.trim().toLowerCase();
+  const exact = ENQUIRY_CATEGORIES.find((cat) => cat.toLowerCase() === normalized);
+  if (exact) return exact;
+  if (normalized.includes("mobile") || normalized.includes("flutter")) return "Mobile App Development";
+  if (normalized.includes("ecommerce") || normalized.includes("e-commerce")) return "E-commerce Application";
+  if (normalized.includes("erp") || normalized.includes("crm") || normalized.includes("management"))
+    return "ERP / CRM Software";
+  if (normalized.includes("web-app") || normalized.includes("custom")) return "Custom Software Development";
+  if (normalized.includes("web")) return "Website Development";
+  if (normalized.includes("ai") || normalized.includes("automation")) return "AI Automation";
+  if (normalized.includes("game")) return "Game Development";
+  if (normalized.includes("consult")) return "Software Consultation";
+  if (normalized.includes("job") || normalized.includes("recruit") || normalized.includes("hire"))
+    return "Job / Recruitment Enquiry";
+  return null;
+}
+
+export function ContactSection({
+  defaultCategory,
+  sectionId = "contact",
+  eyebrow = "09 // SOFTWARE & APP ENQUIRIES",
+  headingText = "START A SOFTWARE ENQUIRY.",
+}: ContactSectionProps = {}) {
+  const initialCategory = matchEnquiryCategory(defaultCategory) ?? INITIAL_FORM.enquiryType;
+  const [form, setForm] = useState<FormState>({
+    ...INITIAL_FORM,
+    enquiryType: initialCategory,
+  });
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [status, setStatus] = useState<SubmitStatus>({ state: "idle" });
   const [formStartedAt, setFormStartedAt] = useState<number>(0);
 
   useEffect(() => {
     setFormStartedAt(Date.now());
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const paramCategory = matchEnquiryCategory(params.get("enquiry") ?? params.get("service"));
+    if (paramCategory) {
+      setForm((prev) => ({ ...prev, enquiryType: paramCategory }));
+    }
   }, []);
 
   const updateField = <K extends keyof FormState>(key: K, value: FormState[K]) => {
@@ -116,6 +161,9 @@ export function ContactSection() {
     if (!validateClient()) return;
 
     setStatus({ state: "submitting" });
+    trackPortfolioEvent("contact_form_submit", {
+      enquiryType: form.enquiryType,
+    });
 
     try {
       const endpoint = withBasePath("/api/contact/");
@@ -145,6 +193,9 @@ export function ContactSection() {
         return;
       }
 
+      trackPortfolioEvent("contact_form_success", {
+        enquiryType: form.enquiryType,
+      });
       setStatus({
         state: "success",
         message:
@@ -152,7 +203,10 @@ export function ContactSection() {
           "Thank you! Your app or software enquiry has been delivered.",
         confirmationSent: data.confirmationSent,
       });
-      setForm(INITIAL_FORM);
+      setForm({
+        ...INITIAL_FORM,
+        enquiryType: initialCategory,
+      });
       setFormStartedAt(Date.now());
     } catch {
       setStatus({
@@ -168,7 +222,7 @@ export function ContactSection() {
 
   return (
     <section
-      id="contact"
+      id={sectionId}
       className="relative z-10 border-t border-[var(--border-subtle)] py-20 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-6 lg:px-8">
@@ -183,7 +237,7 @@ export function ContactSection() {
           <span className="light-sweep-container inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 backdrop-blur-md">
             <Mail className="h-3.5 w-3.5 text-[var(--accent-ink)]" />
             <span className="font-mono-tech text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[var(--accent-ink)]">
-              09 // SOFTWARE &amp; APP ENQUIRIES
+              {eyebrow}
             </span>
           </span>
         </motion.div>
@@ -192,7 +246,7 @@ export function ContactSection() {
         <div className="w-full [container-type:inline-size]">
           <KineticText
             as="h2"
-            text="START A SOFTWARE ENQUIRY."
+            text={headingText}
             mode="chars"
             triggerOnView
             chromeGradient
@@ -234,11 +288,23 @@ export function ContactSection() {
               <div className="space-y-3.5 text-xs">
                 <a
                   href={`mailto:${BRAND_IDENTITY.email}`}
+                  onClick={() => trackPortfolioEvent("email_link_click")}
                   className="flex items-center justify-between gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-3 text-[var(--ink-primary)] transition-colors hover:border-[var(--border-accent)]"
                 >
                   <span className="inline-flex min-w-0 items-center gap-2.5">
                     <Mail className="h-4 w-4 shrink-0 text-[var(--accent-ink)]" />
                     <span className="truncate font-medium">{BRAND_IDENTITY.email}</span>
+                  </span>
+                </a>
+
+                <a
+                  href={BRAND_IDENTITY.phoneHref}
+                  onClick={() => trackPortfolioEvent("phone_link_click")}
+                  className="flex items-center justify-between gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-3 text-[var(--ink-primary)] transition-colors hover:border-[var(--border-accent)]"
+                >
+                  <span className="inline-flex min-w-0 items-center gap-2.5">
+                    <Phone className="h-4 w-4 shrink-0 text-[var(--accent-ink)]" />
+                    <span className="truncate font-medium">{BRAND_IDENTITY.phone}</span>
                   </span>
                 </a>
 
@@ -256,7 +322,7 @@ export function ContactSection() {
 
                 <div className="flex items-center gap-2.5 px-1 text-[var(--ink-muted)]">
                   <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--accent-ink)]" />
-                  <span>{BRAND_IDENTITY.location} · {BRAND_IDENTITY.title}</span>
+                  <span>{BRAND_IDENTITY.locationFull} · {BRAND_IDENTITY.title}</span>
                 </div>
               </div>
             </div>
@@ -465,9 +531,14 @@ export function ContactSection() {
               )}
 
               <div className="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-                <div className="inline-flex items-center gap-2 font-mono-tech text-[0.6rem] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-ink)]" />
-                  <span>Server-Side Resend Delivery</span>
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-2 font-mono-tech text-[0.6rem] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                    <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[var(--accent-ink)]" />
+                    <span>Server-Side Resend Delivery</span>
+                  </div>
+                  <p className="text-[0.7rem] leading-relaxed text-[var(--ink-muted)]">
+                    Your details are sent directly to Sudhanshu Shekhar and used solely to respond to your enquiry.
+                  </p>
                 </div>
 
                 <button

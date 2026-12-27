@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Award, BadgeCheck, FileImage, Trophy } from "lucide-react";
+import { Award, BadgeCheck, Trophy } from "lucide-react";
 import { CERTIFICATIONS_AND_ACHIEVEMENTS } from "@/lib/journey-data";
 import { MOTION_PRINCIPLES } from "@/lib/design-system";
 
@@ -74,16 +74,6 @@ export function CertificationsShowcase() {
                   {cert.detail}
                 </p>
               </div>
-
-              {/* Explicit Certificate Asset Slot Placeholder */}
-              {cert.hasAssetPlaceholder && (
-                <div className="mt-4 flex items-center gap-2 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-elevated)]/65 px-3 py-2">
-                  <FileImage className="h-3.5 w-3.5 shrink-0 text-[var(--accent-ink)]" />
-                  <span className="font-mono-tech text-[0.58rem] leading-tight text-[var(--ink-muted)]">
-                    {cert.assetNote}
-                  </span>
-                </div>
-              )}
             </motion.button>
           );
         })}
