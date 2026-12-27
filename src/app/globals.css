@@ -1,0 +1,269 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.75rem;
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    transition:
+      background-color var(--duration-base) var(--ease-cinematic),
+      color var(--duration-base) var(--ease-cinematic);
+  }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: #050703;
+  }
+
+  :where(a, button, summary, [tabindex], [role="tab"], [role="button"]):focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom precision cursor active state — gated strictly behind fine pointer & motion preference */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-custom-cursor="active"] body,
+  html[data-custom-cursor="active"] a,
+  html[data-custom-cursor="active"] button,
+  html[data-custom-cursor="active"] [role="tab"],
+  html[data-custom-cursor="active"] [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* ==========================================================================
+   CINEMATIC SURFACE & METALLIC CHROME UTILITIES
+   ========================================================================== */
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.chrome-text {
+  background: var(--chrome-gradient);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: chrome-sweep 7.5s var(--ease-cinematic) infinite;
+}
+
+.surface-glass {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-surface);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.surface-nav {
+  background: var(--bg-glass-nav);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-nav);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Animated specular light sweep overlay */
+.light-sweep-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.light-sweep-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-130%) skewX(-22deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 38%,
+    rgba(200, 255, 0, 0.28) 50%,
+    rgba(255, 255, 255, 0.14) 62%,
+    transparent 100%
+  );
+  animation: light-sweep 6.4s var(--ease-cinematic) infinite;
+  pointer-events: none;
+}
+
+/* Subtle horizontal reflective floor horizon */
+.reflective-horizon {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--border-strong) 20%,
+    var(--accent-primary) 50%,
+    var(--border-strong) 80%,
+    transparent 100%
+  );
+  opacity: 0.45;
+}
+
+/* ==========================================================================
+   KEYFRAMES
+   ========================================================================== */
+
+@keyframes chrome-sweep {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes light-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  38%,
+  100% {
+    transform: translateX(180%) skewX(-22deg);
+  }
+}
+
+@keyframes beam-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-24deg) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(2%, -1.5%, 0) rotate(-21deg) scale(1.06);
+    opacity: 0.95;
+  }
+}
+
+@keyframes scroll-pulse {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+.animate-beam-drift {
+  animation: beam-drift 11s ease-in-out infinite;
+}
+
+.animate-scroll-pulse {
+  animation: scroll-pulse 2.2s var(--ease-cinematic) infinite;
+}
+
+/* GPU pointer-tracked surface highlight via CSS custom properties (0 React re-renders) */
+.spotlight-surface {
+  position: relative;
+}
+
+.spotlight-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--beam-primary),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 280ms var(--ease-precision);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-surface:hover::before {
+    opacity: 0.72;
+  }
+}
+
+/* Masked perimeter specular reflection for personal portraits — leaves face zone clear */
+.portrait-edge-reflection {
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 64% at 50% 34%,
+    transparent 46%,
+    black 90%
+  );
+  mask-image: radial-gradient(
+    ellipse 70% 64% at 50% 34%,
+    transparent 46%,
+    black 90%
+  );
+  overflow: hidden;
+}
+
+.portrait-edge-reflection::after {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.08) 44%,
+    rgba(200, 255, 0, 0.14) 50%,
+    rgba(255, 255, 255, 0.06) 56%,
+    transparent 76%
+  );
+  transform: translateX(-125%) skewX(-18deg);
+  animation: portrait-edge-sheen 9.5s var(--ease-cinematic) infinite;
+}
+
+@keyframes portrait-edge-sheen {
+  0%,
+  20% {
+    transform: translateX(-125%) skewX(-18deg);
+  }
+  58%,
+  100% {
+    transform: translateX(135%) skewX(-18deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrome-text,
+  .light-sweep-container::after,
+  .animate-beam-drift,
+  .animate-scroll-pulse,
+  .portrait-edge-reflection::after {
+    animation: none !important;
+  }
+
+  .spotlight-surface::before,
+  .portrait-edge-reflection {
+    display: none;
+  }
+}

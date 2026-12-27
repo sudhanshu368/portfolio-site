@@ -1,0 +1,205 @@
+/* ==========================================================================
+   SUDHANSHU SHEKHAR — CINEMATIC PORTFOLIO DESIGN SYSTEM TOKENS
+   Dual-Universe Architecture:
+   - [data-theme="dark"]  : Obsidian Forge / Volumetric Studio
+   - [data-theme="light"] : Architectural Platinum Daylight Gallery
+   ========================================================================== */
+
+:root {
+  /* Typography Scale (Fluid across 320px -> 1920px) */
+  --font-display: var(--font-syne), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --text-hero-name: clamp(1.38rem, 8.3cqw, 4.65rem);
+  --text-tagline-main: clamp(1.15rem, 0.85rem + 1.45vw, 2.15rem);
+  --text-tagline-sub: clamp(0.92rem, 0.84rem + 0.35vw, 1.125rem);
+  --text-section-title: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem);
+  --text-label: clamp(0.6875rem, 0.65rem + 0.15vw, 0.78rem);
+  --text-meta-value: clamp(0.8125rem, 0.78rem + 0.16vw, 0.9375rem);
+
+  /* Spacing System (4px architectural grid) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --container-max: 1440px;
+  --container-gutter: clamp(1rem, 3.2vw, 3.5rem);
+
+  /* Border & Radius System */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Motion Principles */
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-precision: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-mechanical: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 180ms;
+  --duration-base: 340ms;
+  --duration-slow: 720ms;
+  --duration-cinematic: 1100ms;
+
+  /* Breakpoint Reference Tokens */
+  --bp-xs: 320px;
+  --bp-sm: 390px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1366px;
+  --bp-2xl: 1440px;
+  --bp-3xl: 1920px;
+}
+
+/* ==========================================================================
+   DARK THEME — OBSIDIAN FORGE & VOLUMETRIC CHROME
+   ========================================================================== */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Canvas & Depth Layers */
+  --bg-canvas: #040507;
+  --bg-elevated: #090b10;
+  --bg-surface: rgba(13, 16, 23, 0.72);
+  --bg-surface-strong: rgba(17, 20, 29, 0.88);
+  --bg-glass-nav: rgba(8, 10, 14, 0.74);
+
+  /* Ink & Hierarchy */
+  --ink-primary: #f5f7fa;
+  --ink-secondary: #b1b9c8;
+  --ink-muted: #70788a;
+  --ink-inverse: #050704;
+
+  /* Electric Lime Signature Accent */
+  --accent-primary: #c8ff00;
+  --accent-peak: #dcff5c;
+  --accent-deep: #96c700;
+  --accent-ink: #c8ff00;
+  --accent-soft: rgba(200, 255, 0, 0.1);
+  --accent-ring: rgba(200, 255, 0, 0.36);
+
+  /* Metallic Chrome Spectrum */
+  --chrome-1: #ffffff;
+  --chrome-2: #d4dbe8;
+  --chrome-3: #838c9e;
+  --chrome-4: #3b4252;
+  --chrome-gradient: linear-gradient(
+    115deg,
+    #8891a3 0%,
+    #f8fafc 24%,
+    #9ca5b7 48%,
+    #ffffff 66%,
+    #667085 100%
+  );
+
+  /* Borders & Specular Hairlines */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --border-specular: rgba(255, 255, 255, 0.24);
+  --border-accent: rgba(200, 255, 0, 0.42);
+
+  /* Volumetric Lighting & Shadows */
+  --beam-primary: rgba(200, 255, 0, 0.14);
+  --beam-secondary: rgba(186, 206, 240, 0.09);
+  --glow-accent: 0 0 32px rgba(200, 255, 0, 0.28), 0 0 72px rgba(200, 255, 0, 0.12);
+  --shadow-surface: 0 24px 64px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-nav: 0 16px 40px -12px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --grid-line: rgba(255, 255, 255, 0.032);
+  --vignette: radial-gradient(circle at 50% 45%, transparent 28%, rgba(4, 5, 7, 0.92) 92%);
+
+  /* Interactive Button Tokens */
+  --btn-primary-bg: #c8ff00;
+  --btn-primary-fg: #050703;
+  --btn-primary-hover: #dcff5c;
+  --btn-chrome-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%);
+  --btn-chrome-fg: #f5f7fa;
+  --btn-chrome-hover: rgba(255, 255, 255, 0.14);
+
+  /* Media Stages, Modals & Overlay Scrims */
+  --bg-media-stage: rgba(6, 8, 12, 0.56);
+  --bg-emblem-stage: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  --bg-modal-backdrop: rgba(3, 5, 9, 0.78);
+}
+
+/* ==========================================================================
+   LIGHT THEME — ARCHITECTURAL PLATINUM DAYLIGHT GALLERY
+   Completely separate daylight visual treatment with brushed aluminum surfaces,
+   carbon-obsidian ink, and high-contrast acid-volt / deep chartreuse accents.
+   ========================================================================== */
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Canvas & Depth Layers */
+  --bg-canvas: #eef0ea;
+  --bg-elevated: #e5e8df;
+  --bg-surface: rgba(255, 255, 255, 0.78);
+  --bg-surface-strong: rgba(255, 255, 255, 0.94);
+  --bg-glass-nav: rgba(247, 248, 244, 0.8);
+
+  /* Ink & Hierarchy */
+  --ink-primary: #0b0e12;
+  --ink-secondary: #303945;
+  --ink-muted: #4b5563;
+  --ink-inverse: #f7faf2;
+
+  /* Daylight Electric Volt & Deep Chartreuse Contrast */
+  --accent-primary: #b8f200;
+  --accent-peak: #ceff29;
+  --accent-deep: #4c7a00;
+  --accent-ink: #3d6600;
+  --accent-soft: rgba(145, 209, 0, 0.18);
+  --accent-ring: rgba(76, 122, 0, 0.36);
+
+  /* Brushed Platinum & Gunmetal Chrome Spectrum */
+  --chrome-1: #0b0e12;
+  --chrome-2: #394250;
+  --chrome-3: #838d9c;
+  --chrome-4: #d8dee6;
+  --chrome-gradient: linear-gradient(
+    115deg,
+    #11161f 0%,
+    #4c5666 25%,
+    #161b24 48%,
+    #636f82 70%,
+    #0b0e12 100%
+  );
+
+  /* Borders & Specular Hairlines */
+  --border-subtle: rgba(15, 23, 36, 0.1);
+  --border-strong: rgba(15, 23, 36, 0.2);
+  --border-specular: rgba(255, 255, 255, 0.88);
+  --border-accent: rgba(76, 122, 0, 0.45);
+
+  /* Daylight Volumetric Studio Lighting & Shadows */
+  --beam-primary: rgba(168, 230, 0, 0.22);
+  --beam-secondary: rgba(255, 255, 255, 0.72);
+  --glow-accent: 0 10px 30px rgba(154, 219, 0, 0.32), 0 2px 10px rgba(15, 23, 36, 0.08);
+  --shadow-surface: 0 20px 50px -20px rgba(15, 23, 36, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-nav: 0 12px 34px -10px rgba(15, 23, 36, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --grid-line: rgba(15, 23, 36, 0.045);
+  --vignette: radial-gradient(circle at 50% 45%, transparent 35%, rgba(214, 219, 206, 0.78) 96%);
+
+  /* Interactive Button Tokens */
+  --btn-primary-bg: #111510;
+  --btn-primary-fg: #c8ff00;
+  --btn-primary-hover: #1d2419;
+  --btn-chrome-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(229, 233, 224, 0.78) 100%);
+  --btn-chrome-fg: #0b0e12;
+  --btn-chrome-hover: rgba(255, 255, 255, 0.98);
+
+  /* Media Stages, Modals & Overlay Scrims */
+  --bg-media-stage: rgba(222, 227, 216, 0.72);
+  --bg-emblem-stage: linear-gradient(135deg, #ffffff 0%, #e5e9df 100%);
+  --bg-modal-backdrop: rgba(232, 236, 226, 0.8);
+}
